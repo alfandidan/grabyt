@@ -247,10 +247,11 @@ class MediaStorage(private val context: Context) {
             val out = resolver.openOutputStream(doc.uri, "w")
                 ?: throw IOException("Cannot open SAF output")
             out.use { os -> sourceFile.inputStream().use { it.copyTo(os) } }
+            val actualName = doc.name?.takeIf { it.isNotBlank() } ?: displayName
             return StoreResult.Stored(
                 uri = doc.uri.toString(),
-                relativePath = displayName,
-                displayName = displayName,
+                relativePath = actualName,
+                displayName = actualName,
                 sizeBytes = sourceFile.length(),
             )
         } catch (e: Exception) {

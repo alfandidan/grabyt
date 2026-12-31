@@ -129,10 +129,6 @@ class YoutubeDlEngine(
     ): EngineResult<TaskId> {
         val spec = YtDlpArgumentBuilder.buildDownload(request)
             ?: return EngineResult.Failure(EngineErrorCodes.of(EngineErrorCodes.INVALID_URL))
-        if (request.formatChoice.kind == FormatKind.AUDIO && !ffmpegReady) {
-            val init = initialize()
-            if (init is EngineResult.Failure) return init
-        }
         if (activeTasks.putIfAbsent(request.taskId, true) != null) {
             return EngineResult.Failure(
                 EngineErrorCodes.of(EngineErrorCodes.UNKNOWN_ERROR, "Task already running")
@@ -142,6 +138,15 @@ class YoutubeDlEngine(
         if (init is EngineResult.Failure) {
             activeTasks.remove(request.taskId)
             return init
+        }
+        if (request.formatChoice.kind == FormatKind.AUDIO &&
+            request.formatChoice.container == "mp3" &&
+            !ffmpegReady
+        ) {
+            activeTasks.remove(request.taskId)
+            return EngineResult.Failure(
+                EngineErrorCodes.of(EngineErrorCodes.FFMPEG_MERGE_ERROR, "FFmpeg not available for MP3 conversion")
+            )
         }
         return withContext(io) {
             try {

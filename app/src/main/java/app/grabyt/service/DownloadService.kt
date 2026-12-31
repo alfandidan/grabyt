@@ -663,7 +663,7 @@ class DownloadService : Service() {
             .putExtra(EXTRA_ITEM_ID, itemId)
         return PendingIntent.getService(
             this,
-            requestCode + itemId.toInt(),
+            itemId.toInt() * 10 + requestCode,
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
