@@ -19,9 +19,19 @@ android {
         versionName = "1.0.0"
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = file("${project.rootDir}/grabyt.jks")
+            storePassword = "grabyt2026"
+            keyAlias = "grabyt"
+            keyPassword = "grabyt2026"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
