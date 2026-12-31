@@ -401,6 +401,7 @@ private fun FormatBadge(text: String) {
 private fun MetaDot() {
     Text(
         text = "•",
+        modifier = Modifier.padding(horizontal = 6.dp),
         style = MaterialTheme.typography.labelMedium,
         color = GrabYtPalette.InkMuted.copy(alpha = 0.6f),
     )
