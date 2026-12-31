@@ -3,40 +3,23 @@ package app.grabyt
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import app.grabyt.ui.main.GrabYtRoot
+import app.grabyt.ui.main.MainViewModel
+import app.grabyt.ui.theme.GrabYtTheme
 
-/**
- * Wave 1 placeholder. Frontend Engineer replaces this with the real Downloads /
- * History / Settings tabs in Wave 2. It only proves the app shell launches.
- */
+/** Single-Activity host for the three-tab Compose UI. */
 class MainActivity : ComponentActivity() {
+    private val viewModel: MainViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme(colorScheme = darkColorScheme()) {
-                PlaceholderScreen("GrabYT")
+            GrabYtTheme {
+                GrabYtRoot(viewModel = viewModel)
             }
         }
-    }
-}
-
-@Composable
-internal fun PlaceholderScreen(label: String) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color(0xFF101014)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text = label, color = Color(0xFFE9E9EE), style = MaterialTheme.typography.headlineSmall)
     }
 }
